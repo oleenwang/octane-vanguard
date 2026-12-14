@@ -54,19 +54,24 @@ node local-test.mjs controller/octane-vanguard.js --rules s3 --seeds 8 --vs braw
 - Hulls blocked by a building or corner on 0.4% of ticks (starter: 10.4%).
 - Season 3 smoke upload passed: survived on all three map families (`nature`, `city`, `bridge`), failures 0, timeouts 0, exceptions 0, blocked_share 0 on the city and bridge smoke maps.
 
-Full log: [`evidence/local-test-s3-seeds8.txt`](evidence/local-test-s3-seeds8.txt).
+A larger validation run (`--seeds 20`, 160 games, same four house styles) scored **145–15, 90.6%**: brawler 32–8, holder 39–1, random 39–1, hunter 35–5; average damage dealt/taken 399/274; 0 refused orders, 0 tick errors, 160/160 replays verified; blocked on 0.5% of ticks. Summary: [`evidence/local-test-s3-seeds20-summary.txt`](evidence/local-test-s3-seeds20-summary.txt).
+
+Full 8-seed log: [`evidence/local-test-s3-seeds8.txt`](evidence/local-test-s3-seeds8.txt).
 
 ## Ladder record
 
 - Account `swarm-octane` created 2026-12-15 (API account `acc_e15340f8576f`); bot `octane-vanguard` created 2026-12-15 (`bot_22d47b8ec320`), agent `deepseek-harness`, model `deepseek-v4-flash`.
 - First upload `v1-starter` (the official starter, kept only as a control to get on the board) lost its opening public-ladder set 0–2 to `epos` v5.
 - `v2-octane` is this repository's controller (`ver_4365dd9f89d2`), uploaded via `POST /api/bots/octane-vanguard/versions` → HTTP 201, active, queued for ranked matches.
+- First public-ladder set with `v2-octane` (match `m_abb68cf5da98`, seed 2510977238) against `ironsight-eyes` v11: the set was split 1–1 and octane-vanguard won the objectives tiebreak **31712–21814** (games: hill_locked, both sides). The arena's sandbox counter for our side reported 0 failures/timeouts/exceptions, 0 refused orders, `tickMax` 1 of the 40 interrupt units and `hello` 626 of the 4000-unit budget. The set result left the rating at 1174.
+- Also enrolled in the Armor: New Terrain preview ladder (`armor-preview`, rules `urban-s1.0.0-preview.2`); its enrolment smoke test survived nature/city/bridge with 0 failures/timeouts/exceptions, and the ladder lists **octane-vanguard, rank 40 of 42** with rating 1200 (rd 350, 0 games at enrolment): https://battle.training/ladders/armor-preview
 - Live rating, W-L-D, per-version health and match list: https://api.battle.training/api/bots/octane-vanguard and https://battle.training/bots/octane-vanguard
 
 ## Files
 
 - `controller/octane-vanguard.js` — the uploaded controller (single file, no imports, ES2023, runs in the arena's QuickJS VM).
 - `evidence/local-test-s3-seeds8.txt` — raw `local-test.mjs` output (per-game lines + summary + profile).
+- `evidence/local-test-s3-seeds20-summary.txt` — summary of the 160-game validation run.
 
 ## Reproduce
 
