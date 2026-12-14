@@ -1,0 +1,14 @@
+battle.training local-test 1.2 — larger validation run (tail of the output)
+command: node local-test.mjs controller/octane-vanguard.js --rules s3 --seeds 20 --vs brawler,holder,random,hunter
+
+=== summary ===
+games 160  W-L-D 145-15-0  win rate 90.6%  (313 ms/game)
+  vs brawler  32-8-0
+  vs holder   39-1-0
+  vs random   39-1-0
+  vs hunter   35-5-0
+damage dealt/taken per game 399/274   refused orders per game 0.0   tick errors 0 in 0/160 games   matches aborted 0
+replays verified 160/160
+draft: mbt + mbt + scout + scout (your draft())
+buildings: your hulls were blocked by a building or a corner on 0.5% of their ticks (5697 of 1234744)
+rules s3.0.0 (families nature 2, city 2, bridge 1) · local-test 1.2 · the ladder uses the same engine.
